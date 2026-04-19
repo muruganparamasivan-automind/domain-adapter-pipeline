@@ -1,0 +1,39 @@
+{
+  "_comment": "Customer support chatbot fine-tuning — edit and run: python main.py --config configs/customer_support.json",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "dataset_path": "data/support_tickets.jsonl",
+  "output_dir": "outputs/support-qwen",
+  "quantization": "4bit",
+  "max_samples": 10000,
+  "eval_split": 0.05,
+  "run_eval": true,
+  "push_to_hub": false,
+  "hub_model_id": "YOUR_HF_USERNAME/qwen-customer-support",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "v_proj", "k_proj", "o_proj"],
+    "bias": "none"
+  },
+  "training": {
+    "num_train_epochs": 2,
+    "per_device_train_batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 1e-4,
+    "warmup_ratio": 0.05,
+    "lr_scheduler_type": "cosine",
+    "max_seq_length": 1024,
+    "bf16": true,
+    "logging_steps": 20,
+    "eval_steps": 200,
+    "save_steps": 200
+  },
+  "dpo": {
+    "enabled": false,
+    "num_epochs": 1,
+    "batch_size": 2,
+    "learning_rate": 5e-5,
+    "beta": 0.1
+  }
+}

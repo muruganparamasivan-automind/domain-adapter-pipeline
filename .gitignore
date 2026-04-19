@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+outputs/
+*.log
+.DS_Store
+*.bin
+*.safetensors
+*.gguf
+wandb/
+.idea/
+.vscode/
+data/*.jsonl
+!data/sample_train.jsonl
